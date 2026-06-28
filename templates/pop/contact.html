@@ -1,0 +1,71 @@
+{% extends "base/user.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <a href="/user/home" class="btn" style="background-color: black; color: cyan;">
+        ← Return
+    </a>
+
+    <div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+        <form id="contactForm" class="p-4 border rounded" style="width: 400px; background: white;">
+            <h4 class="text-center mb-4">Contact Support</h4>
+
+            <div class="mb-3">
+                <label class="form-label">Query Type</label>
+                <select class="form-select" id="query_type" required>
+                    <option value="">Select a type</option>
+                    <option value="Billing">Billing</option>
+                    <option value="Technical">Technical</option>
+                    <option value="General">General</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Message</label>
+                <textarea class="form-control" id="message" rows="4" required></textarea>
+            </div>
+
+            <div class="d-flex justify-content-end mt-4">
+                <button type="submit" class="btn" 
+                        style="background-color: blue; color: lightgreen;">
+                    Submit
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const data = {
+        message: document.getElementById("message").value.trim(),
+        query_type: document.getElementById("query_type").value
+    };
+
+    if (!data.message || !data.query_type) {
+        alert("Please fill in all fields.");
+        return;
+    }
+
+    fetch("/user/contact", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json().then(json => ({ status: response.status, body: json })))
+    .then(result => {
+        if (result.status !== 200) {
+            alert(result.body.error || "Failed to send message.");
+        } else {
+            alert(result.body.msg || "Message sent successfully!");
+            window.location.href = "/user/home";
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        alert("Internal server error.");
+    });
+});
+</script>
+{% endblock %}

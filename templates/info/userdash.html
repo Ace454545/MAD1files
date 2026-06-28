@@ -1,0 +1,117 @@
+{% extends "base/user.html" %}
+{% block title %}User Dashboard{% endblock %}
+
+{% block head %}
+  <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    crossorigin="anonymous"
+  >
+  <!-- Chart.js -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"
+  ></script>
+{% endblock %}
+
+{% block content %}
+  <!-- Banner based on occupied -->
+  {% if occupied != 0 %}
+    <div class="alert alert-success d-flex justify-content-between align-items-center gap-4 mx-auto"
+         style="max-width:600px;">
+      <div>You are currently parked at {{lot_name}}</div>
+      <a href="/user/checkout/{{ occupied }}" class="btn btn-success">
+        Vacate Spot {{ occupied }}
+      </a>
+    </div>
+  {% else %}
+    <div class="alert alert-primary d-flex justify-content-between align-items-center gap-4 mx-auto"
+         style="max-width:600px;">
+      <div>Look for parking lots    </div>
+      <a href="/user/park" class="btn btn-primary">
+        Park Now
+      </a>
+    </div>
+  {% endif %}
+
+  <!-- Line chart for Monthly spend -->
+  <div class="d-flex justify-content-center mt-5">
+    <div style="max-width:1000px; width:100%;">
+      {% if trend_labels|length == 0 %}
+      <div class="text-center fs-3 fw-bold">Welcome on-board, {{ name }}!</div>
+      {% else %}
+      <canvas id="spendChart"></canvas>
+      {% endif %}
+    </div>
+      <!-- Reservation Details Card -->
+  {% if occupied != 0 %}
+  
+  <div class="col-md-5 mb-4">
+    <div class="card border-primary">
+      <div class="card-header bg-primary text-black border-primary">
+        Reservation Details
+      </div>
+      <div class="card-body bg-white text-black">
+        <p><strong>Request ID:</strong> {{ request_id }}</p>
+        <p><strong>Spot ID:</strong> {{ occupied }}</p>
+        <p><strong>Vehicle Number:</strong> {{ vehicle_number }}</p>
+        <p><strong>Current Cost:</strong> ₹{{ "%.2f"|format(cost) }}</p>
+        <p><strong>Name:</strong> {{ name }}</p>
+        <p><strong>Entry Time:</strong> {{ entry_time.strftime("%H:%M, %d-%m-%Y") }}</p>
+        <p><strong>Lot Name:</strong> {{ lot_name }}</p>
+        <p><strong>Lot Address:</strong> {{ lot_address }}</p>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+  </div>
+  <script
+    src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"
+  ></script>
+  <body>
+      <script>
+    const trendLabels = JSON.parse('{{ trend_labels | tojson | safe }}');
+    const trendData   = JSON.parse('{{ trend_data   | tojson | safe }}');
+
+    new Chart(
+      document.getElementById('spendChart').getContext('2d'),
+      {
+        type: 'line',
+        data: {
+          labels: trendLabels,
+          datasets: [{
+            label: 'Monthly Spend',
+            data: trendData,
+            fill: false,
+            borderColor: 'blue',
+            tension: 0.1
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { display: false },
+            title: {
+              display: true,
+              text: 'Monthly Spend',
+              font: { size: 18 }
+            }
+          },
+          scales: { y: { beginAtZero: true } }
+        }
+      }
+    );
+  </script>
+
+  </body>
+{% endblock %}
+
+{% block scripts %}
+
+
+  <!-- Bootstrap bundle -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+    crossorigin="anonymous"
+  ></script>
+{% endblock %}

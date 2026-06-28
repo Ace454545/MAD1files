@@ -1,0 +1,25 @@
+{% extends "base/base.html" %}
+
+{% block content %}
+<div class="container d-flex flex-column align-items-center justify-content-center mt-5">
+
+    <!-- Top centered image -->
+    <img src="{{ url_for('static', filename='download.jfif') }}" 
+         alt="About Image" 
+         class="img-fluid mb-5" 
+         style="max-height: 1000px; max-width: 1000px;">
+
+    <!-- Black rectangle -->
+    <div class="bg-dark rounded p-4 text-center" style="width: 80%; max-width: 400px;">
+        
+        <!-- Logo inside the rectangle -->
+        <img src="{{ url_for('static', filename='logom.png') }}" 
+             alt="Logo" 
+             class="img-fluid mb-3" 
+             style="max-height: 100px;">
+
+        <!-- Tagline -->
+        <h3 class="fw-bold" style="color: rgb(81, 81, 238);">SMART SAFE SIMPLE</h3>
+    </div>
+</div>
+{% endblock %}

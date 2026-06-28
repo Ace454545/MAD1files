@@ -1,0 +1,34 @@
+{% extends "base/user.html" %}
+
+{% block content %}
+<div class="container mt-5">
+  <a href="/user/home" class="btn btn-dark text-cyan mb-4">&larr; Return</a>
+
+  <div class="card mx-auto shadow" style="max-width: 600px;">
+    <div class="card-header bg-dark text-light">
+      Parking Summary
+    </div>
+    <div class="card-body bg-white text-black">
+      <p><strong>Lot:</strong> {{ lot.name }} ({{ lot.location }})</p>
+      <p><strong>Spot ID:</strong> {{ spot.id }}</p>
+      <p><strong>Vehicle:</strong> {{ reservation.vehicle_number }}</p>
+      <p><strong>Entry Time:</strong> {{ reservation.entry_timestamp.strftime('%d-%m-%Y %H:%M') }}</p>
+      <p><strong>Total Cost:</strong> ₹{{ cost }}</p>
+
+      <div class="d-flex justify-content-end mt-4">
+        <form id="checkoutForm" method="POST" action="/user/checkout/{{ spot.id }}">
+          <button type="submit" class="btn" style="background-color: navy; color: lightgreen;"
+                  onclick="return confirm('Are you sure you want to checkout and pay ₹{{ cost }}?');">
+            Checkout
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .text-cyan { color: cyan; }
+  .btn:hover { background-color: lightgreen !important; color: navy !important; }
+</style>
+{% endblock %}

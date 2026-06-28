@@ -1,0 +1,16 @@
+{% extends "base/admin.html" %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <div class="alert alert-info" role="alert">
+        {{ message }}
+    </div>
+    <p>You will be redirected shortly...</p>
+</div>
+
+<script>
+    setTimeout(function(){
+        window.location.href = "{{ redirect_url }}";
+    }, 2000);
+</script>
+{% endblock %}

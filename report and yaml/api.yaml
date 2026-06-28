@@ -1,0 +1,340 @@
+openapi: 3.0.0
+info:
+  title: Parking Management API
+  version: 1.0.0
+  description: API for managing parking lots, reservations, and users.
+servers:
+  - url: http://localhost:5050
+
+paths:
+  /:
+    get:
+      summary: Home page
+      responses:
+        '200':
+          description: Returns about page.
+
+  /register:
+    get:
+      summary: Show registration form
+      responses:
+        '200':
+          description: Registration form.
+    post:
+      summary: Register new user
+      responses:
+        '200':
+          description: Registration success.
+
+  /login:
+    get:
+      summary: Show login form
+      responses:
+        '200':
+          description: Login form.
+    post:
+      summary: Login user
+      responses:
+        '200':
+          description: Login success.
+
+  /logout:
+    get:
+      summary: Logout user
+      responses:
+        '200':
+          description: Logged out.
+    post:
+      summary: Logout user
+      responses:
+        '200':
+          description: Logged out.
+
+  /admin/home:
+    get:
+      summary: Admin dashboard
+      responses:
+        '200':
+          description: Admin dashboard data.
+
+  /admin/users:
+    get:
+      summary: List users
+      responses:
+        '200':
+          description: List of users.
+
+  /admin/reservations:
+    get:
+      summary: List all reservations
+      responses:
+        '200':
+          description: List of reservations.
+
+  /admin/parking_lots:
+    get:
+      summary: List all parking lots
+      responses:
+        '200':
+          description: List of parking lots.
+
+  /admin/contact_queries:
+    get:
+      summary: List contact queries
+      responses:
+        '200':
+          description: List of contact queries.
+
+  /admin/create_parking_lot:
+    get:
+      summary: Show create parking lot form
+      responses:
+        '200':
+          description: Form to create lot.
+    post:
+      summary: Create new parking lot
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+                location: { type: string }
+                pincode: { type: string }
+                average_cost_per_minute: { type: number }
+                capacity: { type: integer }
+      responses:
+        '201':
+          description: Parking lot created.
+
+  /admin/delete_parking_lot/{lot_id}:
+    get:
+      summary: Delete parking lot confirmation
+      parameters:
+        - in: path
+          name: lot_id
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Delete confirmation.
+    delete:
+      summary: Delete parking lot
+      parameters:
+        - in: path
+          name: lot_id
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Deleted.
+
+  /admin/spot/{spot_id}:
+    get:
+      summary: Get parking spot details
+      parameters:
+        - in: path
+          name: spot_id
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Spot details.
+
+  /admin/vacate/{spot_id}:
+    get:
+      summary: Vacate parking spot form
+      parameters:
+        - in: path
+          name: spot_id
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Vacated spot.
+    post:
+      summary: Vacate parking spot
+      parameters:
+        - in: path
+          name: spot_id
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Spot vacated.
+
+  /admin/resolve_contact_query/{query_id}:
+    get:
+      summary: Resolve contact query confirmation
+      parameters:
+        - in: path
+          name: query_id
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Query resolved.
+    delete:
+      summary: Resolve contact query
+      parameters:
+        - in: path
+          name: query_id
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Query resolved.
+
+  /admin/update_parking_lot/{lot_id}:
+    get:
+      summary: Edit parking lot form
+      parameters:
+        - in: path
+          name: lot_id
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Form to edit lot.
+    post:
+      summary: Update parking lot
+      parameters:
+        - in: path
+          name: lot_id
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+                location: { type: string }
+                pincode: { type: string }
+                average_cost_per_minute: { type: number }
+                capacity: { type: integer }
+      responses:
+        '200':
+          description: Lot updated.
+
+  /user/home:
+    get:
+      summary: User dashboard
+      responses:
+        '200':
+          description: User dashboard data.
+
+  /user/park:
+    get:
+      summary: List available parking lots
+      responses:
+        '200':
+          description: List of lots.
+
+  /user/checkin/{lot}:
+    get:
+      summary: Show checkin form for lot
+      parameters:
+        - in: path
+          name: lot
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Checkin form.
+    post:
+      summary: Checkin to parking lot
+      parameters:
+        - in: path
+          name: lot
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                vehicle_number: { type: string }
+      responses:
+        '200':
+          description: Spot reserved.
+
+  /user/checkout/{spot}:
+    get:
+      summary: Show checkout page for spot
+      parameters:
+        - in: path
+          name: spot
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Checkout info.
+    post:
+      summary: Complete checkout for spot
+      parameters:
+        - in: path
+          name: spot
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Spot checked out.
+
+  /user/reservations:
+    get:
+      summary: User reservation history
+      responses:
+        '200':
+          description: List of past reservations.
+
+  /user/contact:
+    get:
+      summary: Show contact form
+      responses:
+        '200':
+          description: Contact form.
+    post:
+      summary: Submit contact message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message: { type: string }
+                query_type: { type: string }
+      responses:
+        '200':
+          description: Message sent.
+
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        email: { type: string }
+        name: { type: string }
+        occupied: { type: integer }
+    ParkingLot:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        location: { type: string }
+        pincode: { type: string }
+        average_cost_per_minute: { type: number }
+        capacity: { type: integer }
+    ParkingSpot:
+      type: object
+      properties:
+        id: { type: integer }
+        lot_id: { type: integer }
+        available: { type: boolean }

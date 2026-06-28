@@ -1,0 +1,61 @@
+{% extends "base/admin.html" %}
+
+{% block content %}
+<div class="container my-4">
+    <!-- Search bar -->
+    <div class="mb-4">
+        <input type="text" id="searchInput" class="form-control" placeholder="Search users...">
+    </div>
+
+    <!-- User table -->
+    <div class="table-responsive">
+        <table class="table table-bordered text-center">
+            <thead class="bg-primary text-white">
+                <tr>
+                    <th>Email</th>
+                    <th>Name</th>
+                    <th>Occupied</th>
+                </tr>
+            </thead>
+            <tbody class="table-group-divider">
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.name }}</td>
+                    <td>
+                        {% if user.occupied %}
+                            Spot {{ user.occupied }}
+                        {% else %}
+                            Not parked
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Live search filter script -->
+<script>
+    document.getElementById('searchInput').addEventListener('keyup', function() {
+        var value = this.value.toLowerCase();
+        var rows = document.querySelectorAll("table tbody tr");
+        rows.forEach(function(row) {
+            row.style.display = row.innerText.toLowerCase().includes(value) ? '' : 'none';
+        });
+    });
+</script>
+
+<style>
+    /* Blue lines on rows & columns */
+    table.table-bordered {
+        border: 2px solid #007bff; /* blue */
+    }
+    table.table-bordered th,
+    table.table-bordered td {
+        border: 1px solid #007bff; /* blue */
+        color: black;
+    }
+</style>
+{% endblock %}

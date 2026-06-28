@@ -1,0 +1,79 @@
+{% extends "base/admin.html" %}
+
+{% block content %}
+<div class="container py-4">
+
+    <div class="mb-4">
+        <input type="text" id="searchInput" class="form-control" placeholder="Search queries by email, type or message...">
+    </div>
+
+    <div id="queryContainer">
+        {% for query in queries %}
+        <div class="card mb-3 query-card" data-query="{{ query.user_email }} {{ query.query_type }} {{ query.message }}">
+            <div class="card-header d-flex justify-content-between align-items-center" style="background: white; color: black; cursor: pointer;">
+                <div><strong>{{ query.user_email }}</strong></div>
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-chevron-down me-2"></i>
+                    <small>{{ query.timestamp }}</small>
+                </div>
+            </div>
+            <div class="card-body" style="display: none;">
+                <p><strong>Query ID:</strong> {{ query.id }}</p>
+                <p><strong>Type:</strong> {{ query.query_type }}</p>
+                <p><strong>Message:</strong> {{ query.message }}</p>
+                <button class="btn btn-success resolve-btn" data-id="{{ query.id }}">Resolve</button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+document.querySelectorAll('.query-card').forEach(card => {
+    const header = card.querySelector('.card-header');
+    const body = card.querySelector('.card-body');
+
+    header.addEventListener('click', () => {
+        if (body.style.display === 'none') {
+            body.style.display = 'block';
+            header.style.background = 'darkblue';
+            header.style.color = 'white';
+        } else {
+            body.style.display = 'none';
+            header.style.background = 'white';
+            header.style.color = 'black';
+        }
+    });
+
+    header.addEventListener('mouseover', () => {
+        if (body.style.display === 'none') {
+            header.style.background = '#dbe9ff';
+        }
+    });
+    header.addEventListener('mouseout', () => {
+        if (body.style.display === 'none') {
+            header.style.background = 'white';
+            header.style.color = 'black';
+        }
+    });
+});
+
+// Search
+document.getElementById('searchInput').addEventListener('input', function() {
+    const val = this.value.toLowerCase();
+    document.querySelectorAll('.query-card').forEach(card => {
+        card.style.display = card.dataset.query.toLowerCase().includes(val) ? '' : 'none';
+    });
+});
+
+// Resolve
+document.querySelectorAll('.resolve-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const id = this.dataset.id;
+        if (confirm("Are you sure you want to mark this query as resolved?")) {
+            window.location.href = `/admin/resolve_contact_query/${id}`;
+        }
+    });
+});
+</script>
+{% endblock %}
